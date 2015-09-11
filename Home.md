@@ -2,7 +2,7 @@
 
 [ESP8266 Datasheet](http://www.esp8266.com/wiki/lib/exe/fetch.php?media=esp8266_specifications_english.pdf)
 
-### Feature Set
+### Características
 * 802.11 b / g / n
 * Wi-Fi Direct (P2P), soft-AP
 * Built-in TCP / IP protocol stack
