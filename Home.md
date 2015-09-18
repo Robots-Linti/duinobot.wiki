@@ -19,6 +19,24 @@ El ESP8266 si bien es un pequeño chip, no deja de ser potente. Con un procesado
 
 Luego de habernos planteado las diferentes opciones, decidimos mantener el firmware original en su última versión (v0.95) el cual nos probee de un estándar llamado [AT](http://www.pridopia.co.uk/pi-doc/ESP8266ATCommandsSet.pdf)
 
-Con el mismo podemos conectarnos a una red, ver los AP que nos rodean, enviar y recibir datos entre otras cosas. 
+Con el mismo podemos conectarnos a una red, ver los AP que nos rodean, enviar y recibir datos entre otras cosas.
 
---en edición--
+### Problemáticas
+
+*La conexión a nivel hardware
+
+Uno de los primeros problemas que encontramos fue la conexión física del módulo a la protoboard, ya que el ESP-01 posee un header de 8 pines que no es compatible con la misma.
+Esto se resolvió usando un cable de motherboard de PC, el mismo que conecta el audio al panel frontal.
+
+*La interfaz electrónica
+
+Muchos de los pines del módulo deben ser conectados de modo que queden como pullup o pulldown para que el mismo funcione. La manera que encontramos para que todo funcione correctamente se detalla a continuación:
+
+![ESP8266 Pinout](https://dl.dropboxusercontent.com/u/13507878/img/esp8266/esp8266_pinout_h-569x236.png)
+
+Los terminales principales son cuatro; VCC, GND, TX y RX. 
+
+GPIO 0: 
+RESET:
+CH_PD:
+GPIO 2:
