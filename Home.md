@@ -36,7 +36,11 @@ Muchos de los pines del módulo deben ser conectados de modo que queden como pul
 
 Los terminales principales son cuatro; VCC, GND, TX y RX. 
 
-GPIO 0: 
-RESET:
-CH_PD:
-GPIO 2:
+GPIO 0: N/C
+RESET: Conectado a +3.3v, cuando se lo conecta a masa el módulo se reinicia.
+CH_PD: Conectado a +3.3v habilita el chip para que funcione en modo de operación normal.
+GPIO 2: N/C
+
+*Niveles lógicos
+
+--En edición--
