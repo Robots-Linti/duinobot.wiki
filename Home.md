@@ -23,12 +23,12 @@ Con el mismo podemos conectarnos a una red, ver los AP que nos rodean, enviar y 
 
 ### Problemáticas
 
-*La conexión a nivel hardware
+* La conexión a nivel hardware
 
 Uno de los primeros problemas que encontramos fue la conexión física del módulo a la protoboard, ya que el ESP-01 posee un header de 8 pines que no es compatible con la misma.
 Esto se resolvió usando un cable de motherboard de PC, el mismo que conecta el audio al panel frontal.
 
-*La interfaz electrónica
+*  La interfaz electrónica
 
 Muchos de los pines del módulo deben ser conectados de modo que queden como pullup o pulldown para que el mismo funcione. La manera que encontramos para que todo funcione correctamente se detalla a continuación:
 
@@ -41,6 +41,6 @@ RESET: Conectado a +3.3v, cuando se lo conecta a masa el módulo se reinicia.
 CH_PD: Conectado a +3.3v habilita el chip para que funcione en modo de operación normal.
 GPIO 2: N/C
 
-*Niveles lógicos
+* Niveles lógicos
 
 --En edición--
