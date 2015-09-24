@@ -42,14 +42,28 @@ Muchos de los pines del módulo deben ser conectados de modo que queden como pul
 
 Los terminales principales son cuatro; VCC, GND, TX y RX. 
 
-1. **VCC** +3.3v
-2. RESET
-3. CH_PD
-4. **TX**
+1. **VCC**  +3.3v
+2. RESET    +3.3v
+3. CH_PD    +3.3v
+4. **TX**   
 5. **RX**
-6. GPIO 0
-7. GPIO 2
+6. GPIO 0   N/C
+7. GPIO 2   N/C
 8. **GND**
+
+Quedando el routeado de esta forma:
+
+![ESP8266 + Arduino + Level shifter](http://i.imgur.com/hp274pu.png)
+
+`
+Arduino <------ Logic shifter ------> ESP8266
+3.3V                                  VCC,CH_PD,RESET
+5V              HV
+3.3V            LV
+GND             GND (both HV and LV)  GND
+TX (#0)         HV RX ---> LV RX      RX   
+RX (#1)         HV TX ---> LV TX      TX
+`
 
 * Niveles lógicos
 
@@ -64,6 +78,7 @@ El circuito implementado es el siguiente:
 
 ![2n7000 Level shifter](http://www.hobbytronics.co.uk/image/data/tutorial/mosfet-level-converter-2.jpg)
 
+Y 
 
 
 --En edición--
