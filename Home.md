@@ -38,7 +38,7 @@ Esto se resolvió usando un cable de motherboard de PC, el mismo que conecta el 
 
 Muchos de los pines del módulo deben ser conectados de modo que queden como pullup o pulldown para que el mismo funcione. La manera que encontramos para que todo funcione correctamente se detalla a continuación:
 
-![ESP8266 Pinout](https://dl.dropboxusercontent.com/u/13507878/img/esp8266/esp8266_pinout_h-569x236.png)
+![ESP8266 Pinout](http://i.imgur.com/soqJQSg.png)
 
 Los terminales principales son cuatro; VCC, GND, TX y RX. 
 
