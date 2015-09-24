@@ -36,11 +36,28 @@ Muchos de los pines del módulo deben ser conectados de modo que queden como pul
 
 Los terminales principales son cuatro; VCC, GND, TX y RX. 
 
-GPIO 0: N/C
-RESET: Conectado a +3.3v, cuando se lo conecta a masa el módulo se reinicia.
-CH_PD: Conectado a +3.3v habilita el chip para que funcione en modo de operación normal.
-GPIO 2: N/C
+1. **VCC** +3.3v
+2. RESET
+3. CH_PD
+4. **TX**
+5. **RX**
+6. GPIO 0
+7. GPIO 2
+8. **GND**
 
 * Niveles lógicos
+
+El módulo es alimentado por 3.3v y el puerto serie del mismo trabaja a dicho voltaje. El valor HIGH o '1' es representado con +3.3v mientras que en el lado del Arduino es representado con +5v.
+Para que la comunicación funcione, hay que adaptar estas señales. La forma más simple es reduciendo el voltaje usando un divisor de tensión con dos resistencias en serie como se detalla en la imagen:
+
+![Divisor de tensión](http://i.stack.imgur.com/8GIWf.png)
+
+Sin embargo esta no es la mejor manera para que el sistema funcione. Al tratarse de una comunicación serie, la velocidad es importante, por lo tanto implementamos un circuito basado en transistores [2n7000](https://www.fairchildsemi.com/datasheets/2N/2N7000.pdf) que son mosfets de baja potencia. 
+
+El circuito implementado es el siguiente:
+
+![2n7000 Level shifter](http://www.hobbytronics.co.uk/image/data/tutorial/mosfet-level-converter-2.jpg)
+
+
 
 --En edición--
