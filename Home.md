@@ -29,12 +29,12 @@ Con el mismo podemos conectarnos a una red, ver los AP que nos rodean, enviar y 
 
 ### Problemáticas
 
-* La conexión a nivel hardware
+* **La conexión a nivel hardware**
 
 Uno de los primeros problemas que encontramos fue la conexión física del módulo a la protoboard, ya que el ESP-01 posee un header de 8 pines que no es compatible con la misma.
 Esto se resolvió usando un cable de motherboard de PC, el mismo que conecta el audio al panel frontal.
 
-*  La interfaz electrónica
+*  **La interfaz electrónica**
 
 Muchos de los pines del módulo deben ser conectados de modo que queden como pullup o pulldown para que el mismo funcione. La manera que encontramos para que todo funcione correctamente se detalla a continuación:
 
@@ -53,7 +53,7 @@ Los terminales principales son cuatro; VCC, GND, TX y RX.
 
 Quedando el routeado de esta forma:
 
-![ESP8266 + Arduino + Level shifter](http://i.imgur.com/hp274pu.png)
+![ESP8266 + Arduino + Level shifter](http://i.imgur.com/YV5Gz8K.png)
 
 `
 Arduino <------ Logic shifter ------> ESP8266
@@ -65,7 +65,7 @@ TX (#0)         HV RX ---> LV RX      RX
 RX (#1)         HV TX ---> LV TX      TX
 `
 
-* Niveles lógicos
+* **Niveles lógicos**
 
 El módulo es alimentado por 3.3v y el puerto serie del mismo trabaja a dicho voltaje. El valor HIGH o '1' es representado con +3.3v mientras que en el lado del Arduino es representado con +5v.
 Para que la comunicación funcione, hay que adaptar estas señales. La forma más simple es reduciendo el voltaje usando un divisor de tensión con dos resistencias en serie como se detalla en la imagen:
