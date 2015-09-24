@@ -76,7 +76,7 @@ Sin embargo esta no es la mejor manera para que el sistema funcione. Al tratarse
 
 El circuito implementado es el siguiente:
 
-![2n7000 Level shifter](http://www.hobbytronics.co.uk/image/data/tutorial/mosfet-level-converter-2.jpg)
+![2n7000 Level shifter](http://i.imgur.com/4vA5iiS.png)
 
 Y 
 
