@@ -5,6 +5,8 @@
 Este módulo nos brinda la posibilidad de una conexión WiFi <-> Serie con la placa Arduino Leonardo que posee el robot Multiplo N6. La característica principal es la capacidad de transmisión de datos desde una PC directamente hacia el cliente, sin necesidad de un intermediario (router) pero aún así se puede utilizar este ultimo para diferentes aplicaciones.
 Otra ventaja por sobre cualquier otro tipo de conexión wireless, es el precio.
 
+***
+
 ### Objetivo
 
 Idealmente nuestro principal objetivo es poder lograr un control remoto del robot mediante una conexión WiFi, sin necesidad de depender de protocolos de radiofrecuencias específicos o propios de marcas como XBee.
@@ -13,6 +15,8 @@ El módulo posee un puerto serial con sus dos pines (Rx - Tx) respectivamente, l
 
 Una ves conectados al módulo desde la PC, y habiendo modificado la librería pyFirmata para poder comunicarnos con el mismo, enviaríamos los comandos deseados para controlar el robot.
 
+***
+
 ### Lo investigado 
 
 El ESP8266 si bien es un pequeño chip, no deja de ser potente. Con un procesador RISC corriendo a 80MHz y con 96KB de RAM, más los puertos de comunicación (GPIO, I2C, ADC, SPI, PWM) nos permite desarrollar infinidad de aplicaciones. Es un módulo pensado en función de la nueva tendencia IoT (Internet of things) por lo tanto hay muchos proyectos en los que se desarrollan firmwares especiales para correr, por ejemplo, interpretes de lenguajes como LUA.
@@ -20,6 +24,8 @@ El ESP8266 si bien es un pequeño chip, no deja de ser potente. Con un procesado
 Luego de habernos planteado las diferentes opciones, decidimos mantener el firmware original en su última versión (v0.95) el cual nos probee de un estándar llamado [AT](http://www.pridopia.co.uk/pi-doc/ESP8266ATCommandsSet.pdf)
 
 Con el mismo podemos conectarnos a una red, ver los AP que nos rodean, enviar y recibir datos entre otras cosas.
+
+***
 
 ### Problemáticas
 
