@@ -60,13 +60,13 @@ Quedando el routeado de esta forma:
 El módulo es alimentado por 3.3v y el puerto serie del mismo trabaja a dicho voltaje. El valor HIGH o '1' es representado con +3.3v mientras que en el lado del Arduino es representado con +5v.
 Para que la comunicación funcione, hay que adaptar estas señales. La forma más simple es reduciendo el voltaje usando un divisor de tensión con dos resistencias en serie como se detalla en la imagen:
 
-![Divisor de tensión](http://i.stack.imgur.com/8GIWf.png)
+![Divisor de tensión](http://i.imgur.com/SGR76W3.png)
 
 Sin embargo esta no es la mejor manera para que el sistema funcione. Al tratarse de una comunicación serie, la velocidad es importante, por lo tanto implementamos un circuito basado en transistores [2n7000](https://www.fairchildsemi.com/datasheets/2N/2N7000.pdf) que son mosfets de baja potencia. 
 
 El circuito implementado es el siguiente:
 
-![2n7000 Level shifter](http://i.imgur.com/4vA5iiS.png)
+![2n7000 Level shifter](http://i.imgur.com/9wq1VQ9.png)
 
 Y 
 
