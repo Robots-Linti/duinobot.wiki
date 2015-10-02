@@ -53,17 +53,7 @@ Los terminales principales son cuatro; VCC, GND, TX y RX.
 
 Quedando el routeado de esta forma:
 
-![ESP8266 + Arduino + Level shifter](http://i.imgur.com/YV5Gz8K.png)
-
-`
-Arduino <------ Logic shifter ------> ESP8266
-3.3V                                  VCC,CH_PD,RESET
-5V              HV
-3.3V            LV
-GND             GND (both HV and LV)  GND
-TX (#0)         HV RX ---> LV RX      RX   
-RX (#1)         HV TX ---> LV TX      TX
-`
+![ESP8266 + Arduino + Level shifter](http://i.imgur.com/BTYngX3.png)
 
 * **Niveles lógicos**
 
