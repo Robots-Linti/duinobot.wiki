@@ -70,4 +70,10 @@ El circuito implementado es el siguiente:
 
 De esta manera logramos una mejor estabilidad en la comunicación y podemos aislar mejor las señales.
 
+
+* **Alimentación**
+
+Debido a que este chip tiene un consumo relativamente alto de unos ~700ma durante la transmisión de datos, lo recomendable es poseer de una alimentación independiente. Para hacer pruebas utilizamos una fuente de 5v @ 2A y mediante el circuito que aparece en la siguiente imagen, regulamos la tensión a 3.3v
+
+![Regulador de tensión 3.3v](http://i.imgur.com/GklbOMK.png)
 --En edición--
