@@ -77,4 +77,7 @@ Debido a que este chip tiene un consumo relativamente alto de unos ~700ma durant
 
 ![Regulador de tensión 3.3v](http://i.imgur.com/GklbOMK.png)
 
+Esta es una buena alternativa para la instalación final en los robots, pero para las pruebas usamos una fuente de 600 watts de una PC de escritorio, la cual posee lineas de 3.3v, 5v, y 12v.
+
+
 --En edición--
