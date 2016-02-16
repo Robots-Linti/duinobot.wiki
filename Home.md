@@ -93,3 +93,49 @@ El problema es que no es una forma práctica de controlar los robots y hacer la 
 
 **Firmware Puente Transparente**
 
+Como el nombre lo indica, la función principal es de replicar los datos que ingresen por wifi hacia el puerto serie y viceversa.
+Usando '+++' podemos acceder a un set reducido de comandos AT para poder configurar el módulo: <br/>
+
+`+++AT                                    # do nothing, print OK
++++AT MODE                               # print current opmode
++++AT MODE <mode: 1= STA, 2= AP, 3=both> # set current opmode
++++AT STA                                # print current ssid and password connected to
++++AT STA <ssid> <password>              # set ssid and password to connect to
++++AT AP                                 # print the current soft ap settings
++++AT AP <ssid>                          # set the AP as open with specified ssid
++++AT AP <ssid> <pw> [<authmode> [<ch>]]]# set the AP ssid and password, authmode:1= WEP,2= WPA,3= WPA2,4= WPA+WPA2 , channel: 1..13
++++AT BAUD                               # print current UART settings
++++AT BAUD <baud> [data [parity [stop]]] # set current UART baud rate and optional data bits = 5/6/7/8 , parity = N/E/O, stop bits = 1/1.5/2
++++AT PORT                               # print current incoming TCP socket port
++++AT PORT <port>                        # set current incoming TCP socket port (restarts ESP)
++++AT FLASH                              # print current flash settings
++++AT FLASH <1|0>                        # 1: The changed UART settings (++AT BAUD ...) are saved ( Default after boot), 0= no save to flash.
++++AT RESET                              # software reset the unit
++++AT GPIO2 <0|1|2 100>                  # 1: pull GPIO2 pin up (HIGH) 0: pull GPIO2 pin down (LOW) 2: reset GPIO2, where 100 is optional to specify reset delay time in ms (default 100ms)`
+
+Una ves grabado y luego de bootear, el chip crea una red a la que tenemos que conectarnos. Luego podemos iniciar una sesión telnet de la siguiente forma: <br/>
+
+`user@host:~$ telnet 192.168.1.197
+Trying 192.168.1.197...
+Connected to 192.168.1.197.
+Escape character is '^]'.
++++AT MODE
+MODE=3
+OK
++++AT AP
+SSID=ESP_9E2EA6 PASSWORD= AUTHMODE=0 CHANNEL=3
+OK
++++AT AP newSSID password
+OK
++++AT AP
+SSID=newSSID PASSWORD=password AUTHMODE=2 CHANNEL=3
+OK
++++AT AP ESP_9E2EA6
+OK
++++AT AP
+SSID=ESP_9E2EA6 PASSWORD= AUTHMODE=0 CHANNEL=3
+OK
+^]c
+
+telnet> c
+Connection closed.`
