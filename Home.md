@@ -98,19 +98,12 @@ Usando '+++' podemos acceder a un set reducido de comandos AT para poder configu
 
 `
 +++AT
-
 +++AT MODE
-
 +++AT MODE <mode: 1= STA, 2= AP, 3=both>
-
 +++AT STA
-
 +++AT STA <ssid> <password>
-
 +++AT AP
-
 +++AT AP <ssid>
-
 +++AT AP <ssid> <pw> [<authmode> [<ch>]]]
 +++AT BAUD
 +++AT BAUD <baud> [data [parity [stop]]]
