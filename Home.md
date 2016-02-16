@@ -75,9 +75,9 @@ De esta manera logramos una mejor estabilidad en la comunicación y podemos aisl
 Debido a que este chip tiene un consumo relativamente alto de unos ~300ma durante la transmisión de datos, lo recomendable es poseer una alimentación independiente. Para hacer pruebas utilizamos una fuente de PC y utilizamos las líneas de 3.3v y 5v ya estabilizadas.
 Descubrimos también que el chip es muy susceptible a los cambios de tensión y si no se provee la adecuada, no funciona como debería.
 
-* **Firmwares**
+### Firmwares
 
-**Firmware AT**
+* **Firmware AT**
 
 Este es el firmware que viene por defecto en la memoria del chip. Nos provee un set de instrucciones básico con el que podemos, mediante un monitor serie, enviarle comandos para conectarnos a redes y enviar datos.
 [Lista de comandos disponibles](http://www.pridopia.co.uk/pi-doc/ESP8266ATCommandsSet.pdf)<br/>
@@ -91,7 +91,7 @@ Para enviar esa cantidad de caracteres.
 
 El problema es que no es una forma práctica de controlar los robots y hacer la interfaz con pyFirmata simple.
 
-**Firmware Puente Transparente**
+* **Firmware Puente Transparente**
 
 Como el nombre lo indica, la función principal es de replicar los datos que ingresen por wifi hacia el puerto serie y viceversa.
 Usando '+++' podemos acceder a un set reducido de comandos AT para poder configurar el módulo: <br/>
@@ -115,12 +115,13 @@ Usando '+++' podemos acceder a un set reducido de comandos AT para poder configu
 
 Una ves grabado y luego de bootear, el chip crea una red a la que tenemos que conectarnos. Luego podemos iniciar una sesión telnet de la siguiente forma: <br/>
 
-`user@host:~$ telnet 192.168.1.197`<br/>
-`Trying 192.168.1.197...`<br/>
-`Connected to 192.168.1.197.`<br/>
+`user@host:~$ telnet 192.168.4.1 1234`<br/>
+`Trying 192.168.4.1...`<br/>
+`Connected to 192.168.4.1.`<br/>
 `Escape character is '^]'.`<br/>
 `+++AT`<br/>
 `OK`<br/>
 `^]`<br/>
 `telnet> c`<br/>
 `Connection closed.`<br/>
+
