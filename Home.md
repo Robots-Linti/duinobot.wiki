@@ -96,22 +96,22 @@ El problema es que no es una forma práctica de controlar los robots y hacer la 
 Como el nombre lo indica, la función principal es de replicar los datos que ingresen por wifi hacia el puerto serie y viceversa.
 Usando '+++' podemos acceder a un set reducido de comandos AT para poder configurar el módulo: <br/>
 
-`+++AT` <br/>
-`+++AT MODE` <br/>
-`+++AT MODE <mode: 1= STA, 2= AP, 3=both>`<br/>
-`+++AT STA`<br/>
-`+++AT STA <ssid> <password>`<br/>
-`+++AT AP`<br/>
-`+++AT AP <ssid>`<br/>
-`+++AT AP <ssid> <pw> [<authmode> [<ch>]]]`<br/>
-`+++AT BAUD`<br/>
-`+++AT BAUD <baud> [data [parity [stop]]]`<br/>
-`+++AT PORT`<br/>
-`+++AT PORT <port>`<br/>
-`+++AT FLASH`<br/>
-`+++AT FLASH <1|0>`<br/>
-`+++AT RESET`<br/>
-`+++AT GPIO2 <0|1|2 100>`<br/>
+`+++AT                                     # No hace nada, imprime OK` <br/>
+`+++AT MODE                                # Imprime el modo de operación actual.` <br/>
+`+++AT MODE <mode: 1= STA, 2= AP, 3=both>  # Setea modo de operación`<br/>
+`+++AT STA                                 # Imprime SSID y contraseña del AP conectado.`<br/>
+`+++AT STA <ssid> <password>               # Setea SSID y contraseña del AP a conectar.`<br/>
+`+++AT AP                                  # Imprime el estado actual del AP`<br/>
+`+++AT AP <ssid>                           # Setea el AP con una conexión abierta, con dicho SSID.`<br/>
+`+++AT AP <ssid> <pw> [<authmode> [<ch>]]] # Setea AP con el SSID y contraseña. authmode: 1=WEP,2=WPA,3WPA2`<br/>
+`+++AT BAUD                                # Imprime el estado actual del puerto UART. `<br/>
+`+++AT BAUD <baud> [data [parity [stop]]]  # Configura el puerto UART.`<br/>
+`+++AT PORT                                # Imprime puerto actual usado para escuchar sobre TCP.`<br/>
+`+++AT PORT <port>                         # Setea el puerto a ser usado para conexiones TCP`<br/>
+`+++AT FLASH                               # Imprime configuración actual en la memoria FLASH`<br/>
+`+++AT FLASH <1|0>                         # 1:La configuración UART se guarda. 0:No se guarda nada.`<br/>
+`+++AT RESET                               # Reinicia el modulo`<br/>
+`+++AT GPIO2 <0|1|2 100>                   # Hace pulls  y resets sobre GPIO2`<br/>
 
 Una ves grabado y luego de bootear, el chip crea una red a la que tenemos que conectarnos. Luego podemos iniciar una sesión telnet de la siguiente forma: <br/>
 
