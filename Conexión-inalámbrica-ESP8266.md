@@ -78,6 +78,11 @@ Descubrimos también que el chip es muy susceptible a los cambios de tensión y 
 
 ### Firmwares
 
+Para grabar los mismos en el ESP, usamos la herramienta llamada [esptool.](https://github.com/themadinventor/esptool/)
+De la siguiente forma:
+
+`./esptool.py write_flash 0x00000 mi_app_0x00000.bin 0x40000 mi_app_0x40000.bin -p /dev/ttyUSB0 -b 576000`
+
 * **Firmware AT**
 
 Este es el firmware que viene por defecto en la memoria del chip. Nos provee un set de instrucciones básico con el que podemos, mediante un monitor serie, enviarle comandos para conectarnos a redes y enviar datos.
