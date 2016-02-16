@@ -15,28 +15,26 @@ El módulo posee un puerto serie con sus dos pines (Rx - Tx) respectivamente, lo
 
 Una ves conectados al módulo desde la PC, y habiendo modificado la librería pyFirmata para poder comunicarnos con el mismo, enviaríamos los comandos deseados para controlar el robot.
 
+Para esto vamos a basarnos en un [firmware](https://github.com/rodibot/ESP8266-transparent-bridge) en especial, que nos permite hacer un puente transparente entre la conexión WiFi y el puerto serie. 
+
 ***
 
 ### Lo investigado 
 
 El ESP8266 si bien es un pequeño chip, no deja de ser potente. Con un procesador RISC corriendo a 80MHz y con 96KB de RAM, más los puertos de comunicación (GPIO, I2C, ADC, SPI, PWM) nos permite desarrollar infinidad de aplicaciones. Es un módulo pensado en función de la nueva tendencia IoT (Internet of things) por lo tanto hay muchos proyectos en los que se desarrollan firmwares especiales para correr, por ejemplo, interpretes de lenguajes como LUA o Python.
 
-Luego de habernos planteado las diferentes opciones, decidimos mantener el firmware original en su última versión (v0.95) el cual nos probee de un estándar llamado [AT](http://www.pridopia.co.uk/pi-doc/ESP8266ATCommandsSet.pdf).
-
-Con el mismo podemos conectarnos a una red, ver los AP que nos rodean, enviar y recibir datos entre otras cosas.
-
 ***
 
 ### Problemáticas
+En esta sección voy a detallar los problemas con los que nos fuimos encontrando y resolviendo, para llegar a la meta original de poder controlar al robot N6 vía WiFi.
 
 * **La conexión a nivel hardware**
 
-Uno de los primeros problemas que encontramos fue la conexión física del módulo a la protoboard, ya que el ESP-01 posee un header de 8 pines que no es compatible con la misma.
-Esto se resolvió usando un cable de motherboard de PC, el mismo que conecta el audio al panel frontal.
+Uno de los primeros problemas que encontramos fue la conexión física del módulo a la protoboard para hacer testeos, ya que el ESP-01 posee un header de 8 pines que no es compatible con la misma.
 
 *  **La interfaz electrónica**
 
-Muchos de los pines del módulo deben ser conectados de modo que queden como pullup o pulldown para que el mismo funcione. La manera que encontramos para que todo funcione correctamente se detalla a continuación:
+Muchos de los pines del módulo deben ser conectados de modo que queden como pullup (+3.3v) o pulldown (GND) para que el mismo funcione. La manera que encontramos para que todo funcione correctamente se detalla a continuación:
 
 ![ESP8266 Pinout](http://i.imgur.com/soqJQSg.png)
 
@@ -47,11 +45,11 @@ Los terminales principales son cuatro; VCC, GND, TX y RX.
 3. CH_PD    +3.3v
 4. **TX**   
 5. **RX**
-6. GPIO 0   N/C
+6. GPIO 0   +3.3v
 7. GPIO 2   N/C
 8. **GND**
 
-Quedando el routeado de esta forma:
+Quedando un posible routeado de esta forma:
 
 ![ESP8266 + Arduino + Level shifter](http://i.imgur.com/BTYngX3.png)
 
@@ -63,6 +61,7 @@ Para que la comunicación funcione, hay que adaptar estas señales. La forma má
 ![Divisor de tensión](http://i.imgur.com/I7AdXC3.png)
 
 Sin embargo esta no es la mejor manera para que el sistema funcione. Al tratarse de una comunicación serie, la velocidad es importante, por lo tanto implementamos un circuito basado en transistores [2n7000](https://www.fairchildsemi.com/datasheets/2N/2N7000.pdf) que son mosfets de baja potencia. 
+Lo ideal es usar alguna placa pre-ensamblada que cumpla la misma funcion.
 
 El circuito implementado es el siguiente:
 
@@ -73,11 +72,9 @@ De esta manera logramos una mejor estabilidad en la comunicación y podemos aisl
 
 * **Alimentación**
 
-Debido a que este chip tiene un consumo relativamente alto de unos ~700ma durante la transmisión de datos, lo recomendable es poseer de una alimentación independiente. Para hacer pruebas utilizamos una fuente de 5v @ 2A y mediante el circuito que aparece en la siguiente imagen, regulamos la tensión a 3.3v
+Debido a que este chip tiene un consumo relativamente alto de unos ~300ma durante la transmisión de datos, lo recomendable es poseer una alimentación independiente. Para hacer pruebas utilizamos una fuente de PC y utilizamos las líneas de 3.3v y 5v ya estabilizadas.
+Descubrimos también que el chip es muy susceptible a los cambios de tensión y si no se provee la adecuada, no funciona como debería.
 
-![Regulador de tensión 3.3v](http://i.imgur.com/GklbOMK.png)
+* **Firmwares**
 
-Esta es una buena alternativa para la instalación final en los robots, pero para las pruebas usamos una fuente de 600 watts de una PC de escritorio, la cual posee lineas de 3.3v, 5v, y 12v.
-
-
---En edición--
+### djfhdfgh
