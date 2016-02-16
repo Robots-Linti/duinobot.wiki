@@ -96,7 +96,7 @@ El problema es que no es una forma práctica de controlar los robots y hacer la 
 Como el nombre lo indica, la función principal es de replicar los datos que ingresen por wifi hacia el puerto serie y viceversa.
 Usando '+++' podemos acceder a un set reducido de comandos AT para poder configurar el módulo: <br/>
 
-<code>
+`
 +++AT
 
 +++AT MODE
@@ -120,8 +120,7 @@ Usando '+++' podemos acceder a un set reducido de comandos AT para poder configu
 +++AT FLASH <1|0>
 +++AT RESET
 +++AT GPIO2 <0|1|2 100>
-</code>
-
+`
 Una ves grabado y luego de bootear, el chip crea una red a la que tenemos que conectarnos. Luego podemos iniciar una sesión telnet de la siguiente forma: <br/>
 
 `
