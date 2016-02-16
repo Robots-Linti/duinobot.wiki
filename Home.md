@@ -115,29 +115,12 @@ Usando '+++' podemos acceder a un set reducido de comandos AT para poder configu
 
 Una ves grabado y luego de bootear, el chip crea una red a la que tenemos que conectarnos. Luego podemos iniciar una sesión telnet de la siguiente forma: <br/>
 
-`
-user@host:~$ telnet 192.168.1.197
-Trying 192.168.1.197...
-Connected to 192.168.1.197.
-Escape character is '^]'.
-+++AT MODE
-MODE=3
-OK
-+++AT AP
-SSID=ESP_9E2EA6 PASSWORD= AUTHMODE=0 CHANNEL=3
-OK
-+++AT AP newSSID password
-OK
-+++AT AP
-SSID=newSSID PASSWORD=password AUTHMODE=2 CHANNEL=3
-OK
-+++AT AP ESP_9E2EA6
-OK
-+++AT AP
-SSID=ESP_9E2EA6 PASSWORD= AUTHMODE=0 CHANNEL=3
-OK
-^]c
-
-telnet> c
-Connection closed.
-`
+`user@host:~$ telnet 192.168.1.197`<br/>
+`Trying 192.168.1.197...`<br/>
+`Connected to 192.168.1.197.`<br/>
+`Escape character is '^]'.`<br/>
+`+++AT`<br/>
+`OK`<br/>
+`^]`<br/>
+`telnet> c`<br/>
+`Connection closed.`<br/>
