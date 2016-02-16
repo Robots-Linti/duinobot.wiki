@@ -96,19 +96,18 @@ El problema es que no es una forma práctica de controlar los robots y hacer la 
 Como el nombre lo indica, la función principal es de replicar los datos que ingresen por wifi hacia el puerto serie y viceversa.
 Usando '+++' podemos acceder a un set reducido de comandos AT para poder configurar el módulo: <br/>
 
-`
-+++AT
-+++AT MODE
-+++AT MODE <mode: 1= STA, 2= AP, 3=both>
-+++AT STA
-+++AT STA <ssid> <password>
-+++AT AP
-+++AT AP <ssid>
-+++AT AP <ssid> <pw> [<authmode> [<ch>]]]
-+++AT BAUD
-+++AT BAUD <baud> [data [parity [stop]]]
-+++AT PORT
-+++AT PORT <port> <br/>
+`+++AT`
+`+++AT MODE`
+`+++AT MODE <mode: 1= STA, 2= AP, 3=both>`
+`+++AT STA`
+`+++AT STA <ssid> <password>
+`+++AT AP
+`+++AT AP <ssid>
+`+++AT AP <ssid> <pw> [<authmode> [<ch>]]]
+`+++AT BAUD
+`+++AT BAUD <baud> [data [parity [stop]]]
+`+++AT PORT
+`+++AT PORT <port> <br/>
 +++AT FLASH
 +++AT FLASH <1|0>
 +++AT RESET
