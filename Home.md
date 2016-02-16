@@ -80,7 +80,7 @@ Descubrimos también que el chip es muy susceptible a los cambios de tensión y 
 **Firmware AT**
 
 Este es el firmware que viene por defecto en la memoria del chip. Nos provee un set de instrucciones básico con el que podemos, mediante un monitor serie, enviarle comandos para conectarnos a redes y enviar datos.
-[Lista de comandos disponibles](http://www.pridopia.co.uk/pi-doc/ESP8266ATCommandsSet.pdf)
+[Lista de comandos disponibles](http://www.pridopia.co.uk/pi-doc/ESP8266ATCommandsSet.pdf)<br/>
 Por ejemplo, podemos enviar (desde el microcontrolador via puerto serie) el comando 
 `AT+CWJAP="SSID","Contraseña"`
 Para conectarnos con esa red. Luego podemos enviarle
