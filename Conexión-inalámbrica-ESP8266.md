@@ -123,3 +123,14 @@ Una ves grabado y luego de bootear, el chip crea una red a la que tenemos que co
 `telnet> c`<br/>
 `Connection closed.`<br/>
 
+En este punto, con el módulo conectado al puerto serie del robot, podríamos iniciar una sesión telnet y enviar un string especifico del protocolo Firmata para que el robot nos responda. Ya que estaríamos ubicados en el medio de la antigua comunicación que funcionaba con los Xbee's.
+
+También se puede lograr lo mismo usando Python:
+
+`python -c "import sys; sys.stdout.write('\xF0\x01\x46\x0F\xF7')" | telnet 192.168.4.1 1234`
+
+Donde '\xF0\x01\x46\x0F\xF7' es un string previamente codificado en Sysex (la forma en la que el robot interpreta las instrucciones).
+
+### Sockets
+
+* **Modificando pyFirmata**
