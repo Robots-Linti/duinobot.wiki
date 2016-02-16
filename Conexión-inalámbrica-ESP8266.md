@@ -73,6 +73,9 @@ De esta manera logramos una mejor estabilidad en la comunicación y podemos aisl
 Debido a que este chip tiene un consumo relativamente alto de unos ~300ma durante la transmisión de datos, lo recomendable es poseer una alimentación independiente. Para hacer pruebas utilizamos una fuente de PC y utilizamos las líneas de 3.3v y 5v ya estabilizadas.
 Descubrimos también que el chip es muy susceptible a los cambios de tensión y si no se provee la adecuada, no funciona como debería.
 
+
+***
+
 ### Firmwares
 
 * **Firmware AT**
@@ -130,6 +133,9 @@ También se puede lograr lo mismo usando Python:
 `python -c "import sys; sys.stdout.write('\xF0\x01\x46\x0F\xF7')" | telnet 192.168.4.1 1234`
 
 Donde '\xF0\x01\x46\x0F\xF7' es un string previamente codificado en Sysex (la forma en la que el robot interpreta las instrucciones).
+
+
+***
 
 ### Sockets
 
