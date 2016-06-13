@@ -1,13 +1,12 @@
 [ESP8266 Datasheet](http://www.esp8266.com/wiki/lib/exe/fetch.php?media=esp8266_specifications_english.pdf)
 
-Este módulo nos brinda la posibilidad de una conexión WiFi <-> Serie con la placa Arduino Leonardo que posee el robot Multiplo N6. La característica principal es la capacidad de transmisión de datos desde una PC directamente hacia el cliente, sin necesidad de un intermediario (router) pero aún así se puede utilizar este ultimo para diferentes aplicaciones.
-Otra ventaja por sobre cualquier otro tipo de conexión wireless, es el precio.
+Este módulo nos brinda la posibilidad de una conexión WiFi <-> Serie con la placa Arduino que posee el robot Multiplo N6 y N6 Max. La característica principal es la capacidad de transmisión de datos desde una PC directamente hacia el cliente, sin necesidad de un intermediario (router) pero aún así se puede utilizar este ultimo para diferentes aplicaciones y el bajo costo de la misma.
 
 ***
 
 ### Objetivo
 
-Idealmente nuestro principal objetivo es poder lograr un control remoto del robot mediante una conexión WiFi, sin necesidad de depender de protocolos de radiofrecuencias específicos o propios de marcas como XBee.
+El objetivo principal es poder lograr un control remoto del robot mediante una conexión WiFi, sin necesidad de depender de protocolos de radiofrecuencias específicos o propios de marcas como XBee.
 
 El módulo posee un puerto serie con sus dos pines (Rx - Tx) respectivamente, los cuales se conectan al puerto UART (Universal Asynchronous Receiver/Transmitter) del arduino.
 
